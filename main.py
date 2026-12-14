@@ -1,26 +1,31 @@
+#!/usr/bin/env python3
+"""Product photo prompt formula, round 3: evidence, not adjectives."""
 import os
 
 ENTRY = (
-    "Swap only [PRODUCT] + [FINISH: matte/glossy/clear/metal]; rest locked:\n"
-    '"[PRODUCT] ([FINISH]), centered hero shot, 75% of square 1:1 frame, label to '
-    "camera, legible. LIGHTING: big softbox 45° left, 5500K, white bounce "
-    "right, soft contact shadow. BACKGROUND: seamless matte #F7F7F7 sweep, "
-    "no horizon. ANGLE: three-quarter, 15° above. LENS: 85mm, f/8, sharp "
-    "front-to-back. STYLE: premium e-commerce, true color, faint base "
-    'reflection. No hands, props, text, watermark, duplicates."\n'
-    'Example: "Unlit amber glass candle jar (glossy), centered hero shot, '
-    "75% of square frame, label to camera; softbox 45° left at 5500K, "
-    "bounce right, seamless #F7F7F7, three-quarter from 15° above, 85mm "
-    "f/8, premium e-commerce, true color, soft shadow, faint base "
-    'reflection, no hands/props/text."'
+    "DELETE THE ADJECTIVES. KEEP THE EVIDENCE. "
+    "Copy this: '[exact product + color/material], [one honest detail: "
+    "fingerprint on glass, crease in leather], on [real "
+    "surface, show its edge], lit by [named source] from the [left/right] at "
+    "[time], camera at [product height], [coin/hand/doorframe] beside it for "
+    "scale, background one shade darker than the product, 4:5, no text, no "
+    "floating, no CGI sheen.' "
+    "Example: 'matte black earbuds, one bud out of its case, scratched "
+    "pins, on wet slate, window light from the left at 7am, coin "
+    "beside the case, charcoal background, 4:5, no text, no floating.' "
+    "Test before you generate: strike every adjective. If a picture "
+    "survives, generate. If only praise survives, rewrite. Models can't "
+    "photograph 'premium.' They can photograph 7am."
 )
 
 
-def main():
+def main() -> None:
+    assert 1 <= len(ENTRY) <= 780, len(ENTRY)
+    assert "\n" not in ENTRY and "  " not in ENTRY
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
+        fh.write(ENTRY)
 
 
 if __name__ == "__main__":
